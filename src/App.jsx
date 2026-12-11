@@ -23,6 +23,154 @@ const DATA = {
   ]
 };
 
+const FirstScreen = ({ onStart }) => {
+  return (
+    <div className="fixed inset-0 bg-black flex flex-col items-center justify-center z-50 overflow-hidden px-4">
+      {/* Ambient floating particles */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+        {[...Array(15)].map((_, i) => (
+          <div
+            key={i}
+            className="absolute rounded-full bg-red-500/10 animate-float"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+              width: `${Math.random() * 4 + 2}px`,
+              height: `${Math.random() * 4 + 2}px`,
+              animationDelay: `${Math.random() * 8}s`,
+              animationDuration: `${8 + Math.random() * 6}s`,
+            }}
+          />
+        ))}
+      </div>
+
+      {/* Main content container */}
+      <div className="relative z-10 flex flex-col items-center justify-center flex-1">
+        {/* Title with subtle animation */}
+        <div className="mb-10 text-center animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
+          <h1 className="text-red-600 text-3xl sm:text-4xl md:text-5xl font-black tracking-tight uppercase">
+            JAAGRITI BISHT
+          </h1>
+          <p className="mt-1 text-gray-400 text-sm sm:text-base md:text-lg">
+            Full Stack and Agentic AI Developer
+          </p>
+          
+        </div>
+
+        {/* Image container - merged with black background */}
+        <div className="relative group">
+          {/* Clean image frame - no borders, merged with background */}
+          <div 
+            className="relative w-72 sm:w-70 md:w-96 aspect-[4/5] rounded-xl overflow-hidden shadow-3xl"
+            style={{ 
+              boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.8)',
+            }}
+          >
+            {/* Image without water effect */}
+            <img 
+              src="/me-black.png" 
+              alt="Jaagriti Bisht" 
+              className="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
+            />
+            
+            {/* Subtle vignette overlay */}
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/60 pointer-events-none" />
+          </div>
+        </div>
+
+        {/* Play button */}
+        <div className="mt-10 z-20 animate-fade-in-up" style={{ animationDelay: '0.8s' }}>
+          <button
+            onClick={onStart}
+            className="relative px-10 py-2 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-bold text-lg rounded-full shadow-2xl transform hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-4 tracking-wide border border-red-500/30 overflow-hidden group"
+            style={{ 
+              boxShadow: '0 10px 30px -10px rgba(0, 0, 0, 0.5)',
+            }}
+          >
+            {/* Button shimmer background */}
+            <div 
+              className="absolute inset-0 bg-gradient-to-r from-red-400/20 via-transparent to-red-400/20 animate-shimmer"
+            />
+            
+            {/* Play icon with pulse */}
+            <span className="relative text-xl flex items-center justify-center w-10 h-8 rounded-full bg-white/10 animate-pulse-icon">
+              ▶
+            </span>
+            
+            <span className="relative">Play</span>
+            
+            {/* Arrow indicator */}
+            <span className="relative text-xl animate-bounce-subtle">→</span>
+            
+            {/* Click ripple effect */}
+            <div className="absolute inset-0 bg-white/20 rounded-full transform scale-0 group-active:scale-100 group-active:opacity-0 transition-transform duration-300 transition-opacity duration-300" />
+          </button>
+          
+       
+        </div>
+      </div>
+
+      {/* Custom styles */}
+      <style dangerouslySetInnerHTML={{ __html: `
+        @keyframes float {
+          0%, 100% { transform: translateY(0) translateX(0) scale(1); opacity: 0.1; }
+          25% { transform: translateY(-20px) translateX(10px) scale(1.2); opacity: 0.3; }
+          50% { transform: translateY(-40px) translateX(-5px) scale(0.8); opacity: 0.2; }
+          75% { transform: translateY(-20px) translateX(-10px) scale(1.1); opacity: 0.3; }
+        }
+        
+        @keyframes fade-in-up {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes shimmer {
+          0% { transform: translateX(-100%); }
+          100% { transform: translateX(100%); }
+        }
+        
+        @keyframes pulse-icon {
+          0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,0.3); }
+          50% { transform: scale(1.05); box-shadow: 0 0 20px 5px rgba(255,255,255,0.2); }
+        }
+        
+        @keyframes bounce-subtle {
+          0%, 100% { transform: translateX(0); }
+          50% { transform: translateX(4px); }
+        }
+        
+        @keyframes fade-in {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+        
+        .animate-float { animation: float ease-in-out infinite; }
+        .animate-fade-in-up { animation: fade-in-up 0.8s forwards ease-out; opacity: 0; }
+        .animate-shimmer { animation: shimmer 2s ease-in-out infinite; }
+        .animate-pulse-icon { animation: pulse-icon 2s ease-in-out infinite; }
+        .animate-bounce-subtle { animation: bounce-subtle 1.5s ease-in-out infinite; }
+        .animate-fade-in { animation: fade-in 0.6s forwards ease-out; opacity: 0; }
+        
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+          .animate-float,
+          .animate-shimmer,
+          .animate-pulse-icon,
+          .animate-bounce-subtle {
+            animation: none !important;
+          }
+          .animate-fade-in-up,
+          .animate-fade-in {
+            animation: none !important;
+            opacity: 1 !important;
+            transform: none !important;
+          }
+        }
+      `}} />
+    </div>
+  );
+};
+
 const LoadingScreen = ({ onComplete }) => {
   useEffect(() => {
     // Play Netflix TUDUM sound using local asset
@@ -328,8 +476,12 @@ const MainPage = ({ profile }) => {
 };
 
 export default function PortfolioApp() {
-  const [view, setView] = useState('loading');
+  const [view, setView] = useState('welcome');
   const [selectedProfile, setSelectedProfile] = useState(null);
+
+  if (view === 'welcome') {
+    return <FirstScreen onStart={() => setView('loading')} />;
+  }
 
   if (view === 'loading') {
     return <LoadingScreen onComplete={() => setView('profiles')} />;
