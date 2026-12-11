@@ -61,7 +61,7 @@ const FirstScreen = ({ onStart }) => {
         <div className="relative group">
           {/* Clean image frame - no borders, merged with background */}
           <div 
-            className="relative w-72 sm:w-70 md:w-96 aspect-[4/5] rounded-xl overflow-hidden shadow-3xl"
+            className="relative w-72 sm:w-70 md:w-96 rounded-xl overflow-hidden shadow-3xl"
             style={{ 
               boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.8)',
             }}
@@ -70,7 +70,7 @@ const FirstScreen = ({ onStart }) => {
             <img 
               src="/me-black.png" 
               alt="Jaagriti Bisht" 
-              className="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
+              className="w-full h-full object-contain transition-all duration-500 group-hover:scale-105"
             />
             
             {/* Subtle vignette overlay */}
@@ -213,9 +213,9 @@ const LoadingScreen = ({ onComplete }) => {
 const WhosWatching = ({ onSelect }) => {
   const [loadingProfile, setLoadingProfile] = useState(null);
   const profiles = [
-    { name: 'Recruiter', color: 'bg-blue-500', icon: '💼' },
-    { name: 'Developer', color: 'bg-red-500', icon: '💻' },
-    { name: 'Myself', color: 'bg-green-500', icon: '👤' },
+    { name: 'Recruiter', color: 'bg-blue-600', icon: '💼' },
+    { name: 'Fellow Developer', color: 'bg-red-600', icon: '💻' },
+    { name: 'Curious Visitor', color: 'bg-green-600', icon: '👤' },
   ];
 
   const handleSelect = (profile) => {
@@ -235,9 +235,10 @@ const WhosWatching = ({ onSelect }) => {
 
   return (
     <div className="min-h-screen bg-black flex flex-col items-center justify-center text-white animate-fade-in">
-      <h1 className="text-3xl md:text-5xl mb-10 font-medium">Who's watching?</h1>
-      <div className="flex flex-wrap justify-center gap-6 md:gap-10">
-        {profiles.map((profile) => (
+      <h1 className="text-3xl md:text-5xl mb-12 font-medium">Who's watching?</h1>
+      <div className="flex flex-wrap justify-center gap-10 md:gap-10">
+        {profiles.map((profile) => 
+        (
           <div 
             key={profile.name}
             onClick={() => onSelect(profile)}
@@ -252,9 +253,7 @@ const WhosWatching = ({ onSelect }) => {
           </div>
         ))}
       </div>
-      <button className="mt-16 px-6 py-2 border border-gray-500 text-gray-500 hover:text-white hover:border-white transition-colors text-lg uppercase tracking-widest">
-        Manage Profiles
-      </button>
+   
     </div>
   );
 };
@@ -407,7 +406,7 @@ const MainPage = ({ profile }) => {
           <img 
             src="/me.png" 
             alt="Jaagriti Bisht" 
-            className="absolute inset-0 w-full h-90 object-cover object-center"
+            className="absolute inset-0 w-full h-90 object-contain object-center"
           />
           {/* Left-edge fade to merge portrait into black background */}
           <div className="absolute inset-y-0 left-0 w-1/6 bg-gradient-to-r from-black via-transparent to-transparent pointer-events-none" />
