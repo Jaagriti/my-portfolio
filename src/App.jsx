@@ -51,8 +51,8 @@ const FirstScreen = ({ onStart }) => {
           <h1 className="text-red-600 text-3xl sm:text-4xl md:text-5xl font-black tracking-tight uppercase">
             JAAGRITI BISHT
           </h1>
-          <p className="mt-1 text-gray-400 text-sm sm:text-base md:text-lg">
-            Full Stack and Agentic AI Developer
+          <p className="mt-2 text-gray-400 text-sm sm:text-base md:text-lg">
+            Designing, Developing & Delivering Software that matters.
           </p>
           
         </div>
@@ -366,10 +366,10 @@ const MainPage = ({ profile }) => {
           </div>
         </div>
         <div className="flex items-center gap-4">
-          <span className="hidden md:inline text-sm">Search</span>
+          {/* <span className="hidden md:inline text-sm">Search</span>
           <div className={`w-8 h-8 rounded ${profile.color} flex items-center justify-center text-xs`}>
             {profile.icon}
-          </div>
+          </div> */}
         </div>
       </nav>
 
@@ -378,24 +378,29 @@ const MainPage = ({ profile }) => {
         {/* Left: About Me content with black background */}
         <div className="absolute left-0 top-0 bottom-0 w-1/2 lg:w-1/2 bg-black">
           <div className="relative z-10 px-6 md:px-20 py-20 max-w-2xl mx-auto flex flex-col justify-center h-full">
-            <div className="inline-flex items-center gap-2 self-start bg-red-600/20 border border-red-600/40 text-red-500 font-semibold px-3 py-1 rounded text-xs uppercase tracking-widest backdrop-blur-sm">
-              <span>★</span> Top Performer • AI & Full Stack
+            <div className="inline-flex items-center gap-2 self-start bg-red-600/20 border border-red-600/40 text-red-500 font-semibold px-3 py-2 rounded text-xs uppercase tracking-widest backdrop-blur-sm">
+              <span>★</span> Building Intelligent Solutions • Engineering what's next
             </div>
             
-            <h2 className="text-4xl md:text-6xl font-black tracking-tight text-white leading-tight">
+            <h2 className="text-4xl md:text-6xl font-black tracking-tight text-white leading-tight mt-4">
               About Me
             </h2>
 
             <p className="text-base md:text-lg text-gray-300 leading-relaxed font-light mt-6">
-              Full Stack Developer with <strong className="text-white font-semibold">6.5+ years of experience</strong> building enterprise applications, AI workflows, and multi-agent orchestration systems. I specialize in accelerating legacy transformation and building modern AI-driven engineering systems.
+              Full Stack Developer with <strong className="text-white font-semibold">7+ years of experience</strong> building enterprise applications, AI workflows, and multi-agent orchestration systems. Specialize in accelerating legacy transformation and building modern AI-driven engineering systems.
             </p>
 
             <div className="flex flex-wrap gap-4 pt-8">
-              <button className="px-8 py-3 bg-white text-black font-bold rounded flex items-center gap-2 hover:bg-gray-200 transition shadow-lg">
+              {/* <button className="px-8 py-3  bg-zinc-800 text-black font-bold rounded flex items-center gap-2 hover:bg-gray-200 transition shadow-lg">
                 <span>▶</span> Explore Work
-              </button>
+              </button> */}
               <button className="px-8 py-3 bg-zinc-800 text-white font-bold rounded flex items-center gap-2 hover:bg-zinc-700 transition border border-zinc-700">
-                <span>ⓘ</span> My Resume
+                <svg aria-hidden="true" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <path d="m7 10 5 5 5-5" />
+                  <path d="M12 15V3" />
+                </svg>
+                Download My Resume
               </button>
             </div>
           </div>
